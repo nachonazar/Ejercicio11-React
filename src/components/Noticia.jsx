@@ -1,19 +1,16 @@
 import React from 'react';
 import { Card, Button } from 'react-bootstrap';
 
-const Noticia = () => {
+const Noticia = ({obtenerNoticia, noticia}) => {
     return (
-        <div className='mx-5'>
+        <div className='mx-5 mt-5'>
             <Card style={{ width: '18rem' }}>
-      <Card.Img variant="top" src="holder.js/100px180" />
+      <Card.Img variant="top" src={noticia.image_url} />
       <Card.Body>
-        <Card.Title>Card Title</Card.Title>
-        <Card.Text>
-          Some quick example text to build on the card title and make up the
-          bulk of the card's content.
-        </Card.Text>
+        <Card.Title>{noticia.title}</Card.Title>
+        <Card.Text>{noticia.description}</Card.Text>
         <Card.Footer>
-        <Button variant="primary">Go somewhere</Button>
+        <Button variant="primary" onClick={obtenerNoticia}>ver noticias completas</Button>
         </Card.Footer>
       </Card.Body>
     </Card>

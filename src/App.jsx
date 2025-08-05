@@ -5,6 +5,7 @@ import Noticia from "./components/Noticia";
 import { useEffect, useState } from "react";
 
 function App() {
+
   const [noticia, setNoticia] = useState({});
 
   useEffect(() => {
@@ -18,16 +19,17 @@ function App() {
     console.log(respuesta);
     if (respuesta.status === 200) {
       const datos = await respuesta.json();
-      console.log(datos[0]);
+      console.log(datos.results[0]);
       //guardar en el state noticia
-      setNoticia(datos[0]);
+      setNoticia(datos.results[0]);
     }
   };
+
   return (
     <>
       <Titulo></Titulo>
       <Formulario></Formulario>
-      <Noticia obtenerNoticia={obtenerNoticia}></Noticia>
+      <Noticia obtenerNoticia={obtenerNoticia} noticia={noticia}></Noticia>
     </>
   );
 }
