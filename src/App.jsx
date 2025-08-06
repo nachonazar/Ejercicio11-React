@@ -1,35 +1,49 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import Titulo from "./components/Titulo";
 import Formulario from "./components/Formulario";
-import Noticia from "./components/Noticia";
 import { useEffect, useState } from "react";
+import ListaNoticias from "./components/ListaNoticias";
+import { Spinner } from "react-bootstrap";
 
 function App() {
-
-  const [noticia, setNoticia] = useState({});
+  const [categoria, setCategoria] = useState("sports");
+  const [mostrarSpinner, setmostrarSpinner] = useState(true);
+  const [noticia, setNoticia] = useState([]);
 
   useEffect(() => {
     obtenerNoticia();
-  }, []);
+  }, [categoria]);
 
   const obtenerNoticia = async () => {
-    const respuesta = await fetch(
-      "https://newsdata.io/api/1/news?apikey=pub_d0d757f4c5244283b03bc5ffeffdddec&country=ar&category=sports&language=es"
-    );
-    console.log(respuesta);
-    if (respuesta.status === 200) {
-      const datos = await respuesta.json();
-      console.log(datos.results[0]);
-      //guardar en el state noticia
-      setNoticia(datos.results[0]);
+    try {
+      setmostrarSpinner(true);
+      const respuesta = await fetch(
+        `https://newsdata.io/api/1/news?apikey=pub_d0d757f4c5244283b03bc5ffeffdddec&country=ar&category=${categoria}&language=es`
+      );
+      console.log(respuesta);
+      if (respuesta.status === 200) {
+        const datos = await respuesta.json();
+        //guardar en el state noticia
+        setNoticia(datos.results || []);
+        //actualizar el spinner
+        setmostrarSpinner(false);
+      }
+    } catch (error) {
+      console.error();
     }
   };
 
   return (
     <>
       <Titulo></Titulo>
-      <Formulario></Formulario>
-      <Noticia obtenerNoticia={obtenerNoticia} noticia={noticia}></Noticia>
+      <Formulario setCategoria={setCategoria}></Formulario>
+      {mostrarSpinner ? (
+        <div className="text-center mt-4">
+          <Spinner animation="grow" variant="info" />
+        </div>
+      ) : (
+        <ListaNoticias noticias={noticia} />
+      )}
     </>
   );
 }
